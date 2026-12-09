@@ -72,6 +72,5 @@ export default async function HomePage() {
     </CatalogLayout>
   );
 }
-export const dynamic = "force-dynamic";
 
 

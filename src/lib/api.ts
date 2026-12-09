@@ -35,8 +35,8 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
   return res.json() as Promise<T>;
 }
 
-export function fetchCategories() {
-  return apiFetch<Category[]>("/api/categories");
+export function fetchCategories(init?: RequestInit) {
+  return apiFetch<Category[]>("/api/categories", init);
 }
 
 export function fetchCategory(slug: string) {

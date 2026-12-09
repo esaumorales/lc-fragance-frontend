@@ -61,6 +61,3 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
   );
 }
 
-// Evita prerender estático en build: el catálogo depende del backend en runtime.
-export const dynamic = "force-dynamic";
-

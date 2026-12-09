@@ -10,15 +10,23 @@ type CatalogLayoutProps = {
   hero?: ReactNode;
 };
 
+// Pasado este tiempo la pagina se dibuja sin menu en vez de seguir esperando.
+const ESPERA_DEL_MENU_MS = 3000;
+
 /**
  * Si el backend no contesta se sigue sin secciones.
  *
  * Es preferible a adivinar: los enlaces que se mostrarian apuntan a paginas
  * que tampoco cargarian, y el resto del sitio funciona igual sin ellos.
+ *
+ * El corte por tiempo no es un detalle: un backend caido no devuelve un error,
+ * deja la conexion abierta. Sin el, esta funcion nunca entra al catch y cuelga
+ * el render de todas las paginas, porque todas pasan por aca.
  */
 async function enlacesDelMenu(): Promise<EnlaceDeCategoria[]> {
   try {
-    return enlacesDeCategorias(await fetchCategories());
+    const senal = AbortSignal.timeout(ESPERA_DEL_MENU_MS);
+    return enlacesDeCategorias(await fetchCategories({ signal: senal }));
   } catch {
     return [];
   }

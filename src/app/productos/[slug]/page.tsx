@@ -106,7 +106,4 @@ export default async function ProductPage({ params }: PageProps) {
   );
 }
 
-// Evita prerender estático en build: el detalle depende del backend en runtime.
-export const dynamic = "force-dynamic";
-
 

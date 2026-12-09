@@ -12,7 +12,3 @@ export default function CheckoutPage() {
     </CatalogLayout>
   );
 }
-
-// El checkout lee los medios de pago de la tienda en cada visita: si el admin
-// los cambia, no puede quedar una version vieja cacheada cobrando a otra cuenta.
-export const dynamic = "force-dynamic";

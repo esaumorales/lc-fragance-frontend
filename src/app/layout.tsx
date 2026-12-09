@@ -31,6 +31,9 @@ export const metadata: Metadata = {
   },
 };
 
+// Toda pagina lleva el menu, y el menu sale de la base: nada se prerenderiza.
+export const dynamic = "force-dynamic";
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
