@@ -1,5 +1,8 @@
-// Origen del backend, tal cual: se usa desde el servidor y para el socket.
-const BACKEND = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4001";
+// Dominio publico del backend: es el que ve el navegador.
+const PUBLICO = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4001";
+
+// Esto sirve para que el servidor use la red interna de Docker y el navegador, donde no existe, el dominio publico.
+const INTERNO = process.env.BACKEND_INTERNAL_URL ?? PUBLICO;
 
 /**
  * Base para las llamadas a la API.
@@ -12,7 +15,7 @@ const BACKEND = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4001";
  *
  * En el servidor no hay origen al que apuntar, así que va directo al backend.
  */
-export const API_BASE = typeof window === "undefined" ? BACKEND : "";
+export const API_BASE = typeof window === "undefined" ? INTERNO : "";
 
-// El socket no pasa por el reenvío: Vercel no reenvía WebSocket a otro dominio.
-export const SOCKET_URL = BACKEND;
+// El socket no pasa por el rewrite de Next porque este no reenvia WebSocket.
+export const SOCKET_URL = PUBLICO;
